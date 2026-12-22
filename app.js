@@ -1,8 +1,24 @@
-const STORAGE_KEY = "rattles_shiloh_simple_v1";
+const STORAGE_KEY = "rattles_shiloh_simple_v2";
 
-const DEFAULT_MEMBERS = Array.from({ length: 17 }, (_, i) =>
-  `Member ${String(i + 1).padStart(2, "0")}`
-);
+const DEFAULT_MEMBERS = [
+  "1. Chirchir",
+  "2. Naomi",
+  "3. Alvin",
+  "4. Shaddy",
+  "5. Makolo",
+  "6. Abbie",
+  "7. Peris",
+  "8. Sandra",
+  "9. Winnie",
+  "10. Edwin",
+  "11. Grace",
+  "12. Mary Paul",
+  "13. Mitchelle",
+  "14. Dalvo",
+  "15. Philgona",
+  "16. James",
+  "17. Shii"
+];
 
 function defaultMonth() {
   const now = new Date();
@@ -17,7 +33,7 @@ function loadState() {
   } catch {}
   return {
     members: [...DEFAULT_MEMBERS],
-    targetKes: 500,
+    targetKes: 200,
     checkins: [],
     contributions: {}
   };
@@ -105,6 +121,7 @@ function renderLogs() {
 
 function renderContrib() {
   document.getElementById("target-display").textContent = state.targetKes;
+  document.getElementById("contrib-amount").value = state.targetKes;
   const tbody = document.getElementById("contrib-tbody");
   tbody.innerHTML = "";
 
@@ -273,13 +290,12 @@ document.getElementById("contrib-form").onsubmit = (e) => {
 document.getElementById("save-members-btn").onclick = () => {
   const inputs = document.querySelectorAll("#roster-grid input");
   state.members = Array.from(inputs).map((inp, i) => inp.value.trim() || `Member ${String(i + 1).padStart(2, "0")}`);
-  state.targetKes = Number(document.getElementById("setting-target").value) || 500;
+  state.targetKes = Number(document.getElementById("setting-target").value) || 200;
   saveState();
   renderAll();
   const msg = document.getElementById("members-msg");
   msg.textContent = "Saved 17 members & target!";
-  setTimeout(() => (msg.textContent = ""), 3000);
+setTimeout(() => (msg.textContent = ""), 3000);
 };
-
 renderAll();
 loadFormForSelection();
