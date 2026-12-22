@@ -1,4 +1,4 @@
-const STORAGE_KEY = "rattles_shiloh_simple_v2";
+const STORAGE_KEY = "rattles_shiloh_v3";
 
 const DEFAULT_MEMBERS = [
   "1. Chirchir",
@@ -100,7 +100,7 @@ function renderLogs() {
       <div>
         <strong>${log.member} · ${log.week}</strong><br>
         <span style="color:#5e6778;">
-          Prayers: ${log.prayerDays.length}/5 |
+          Prayers: ${log.prayerDays.length}/4 |
           Practice: Mon (${log.prac.Mon}), Wed (${log.prac.Wed}), Sat (${log.prac.Sat}) |
           Bible: ${log.bibleDays}/7d
         </span>
@@ -176,7 +176,7 @@ function renderBoard() {
       }
     }
 
-    const pExp = logs.length * 5;
+    const pExp = logs.length * 4;
     const bExp = logs.length * 7;
     const pPct = Math.round((pAtt / pExp) * 100);
     const attPct = pracExp ? Math.round((pracAtt / pracExp) * 100) : 0;
