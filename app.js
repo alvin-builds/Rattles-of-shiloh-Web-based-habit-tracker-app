@@ -175,17 +175,22 @@ document.querySelectorAll(".tab").forEach((btn) => {
 });
 $("member-select").onchange = loadFormForSelection; $("week-select").onchange = loadFormForSelection;
 $("checkin-form").onsubmit = async (e) => {
-  e.preventDefault(); await pullFromCloud();
+  e.preventDefault();
   const member = $("member-select").value, week = $("week-select").value;
   const entry = { id: `${selectedMonth}::${week}::${member}`, month: selectedMonth, week, member, prayerDays: Array.from(document.querySelectorAll("#prayer-days input:checked")).map((c) => c.value), prayerNote: $("prayer-note").value.trim(), prac: { Mon: $("prac-mon").value, Wed: $("prac-wed").value, Sat: $("prac-sat").value }, bibleDays: Number($("bible-days").value) || 0, bibleNote: $("bible-note").value.trim() };
+  await pullFromCloud();
   const idx = state.checkins.findIndex((c) => c.id === entry.id); if (idx >= 0) state.checkins[idx] = entry; else state.checkins.push(entry);
-  renderAll(); await pushToCloud(); $("checkin-msg").textContent = `Saved ${member}'s ${week} check-in!`; setTimeout(() => ($("checkin-msg").textContent = ""), 3000);
+  renderAll(); loadFormForSelection(); await pushToCloud();
+  $("checkin-msg").textContent = `Saved ${member}'s ${week} check-in!`; setTimeout(() => ($("checkin-msg").textContent = ""), 3000);
 };
 $("contrib-form").onsubmit = async (e) => {
-  e.preventDefault(); await pullFromCloud();
+  e.preventDefault();
   const member = $("contrib-member").value;
-  state.contributions[`${selectedMonth}::${member}`] = { status: $("contrib-status").value, amount: Number($("contrib-amount").value) || 0, ref: $("contrib-ref").value.trim() };
-  renderAll(); await pushToCloud(); $("contrib-msg").textContent = `Updated ${member}'s contribution!`; setTimeout(() => ($("contrib-msg").textContent = ""), 3000);
+  const record = { status: $("contrib-status").value, amount: Number($("contrib-amount").value) || 0, ref: $("contrib-ref").value.trim() };
+  await pullFromCloud();
+  state.contributions[`${selectedMonth}::${member}`] = record;
+  renderAll(); await pushToCloud();
+  $("contrib-msg").textContent = `Updated ${member}'s contribution!`; setTimeout(() => ($("contrib-msg").textContent = ""), 3000);
 };
 $("save-members-btn").onclick = async () => {
   if (TEAM_ADMIN_PIN && prompt("Enter Team Admin PIN to update members & target:") !== TEAM_ADMIN_PIN) return alert("Incorrect PIN.");
