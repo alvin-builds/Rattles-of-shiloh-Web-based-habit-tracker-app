@@ -1,4 +1,6 @@
 const STORAGE_KEY = "rattles_shiloh_v3";
+const SUPABASE_URL = "https://tembhygubmpmjfisicko.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_waGiOv5GwwzFcIzWpAm-9w_qUuClTqW";
 
 const DEFAULT_MEMBERS = [
   "1. Chirchir",
