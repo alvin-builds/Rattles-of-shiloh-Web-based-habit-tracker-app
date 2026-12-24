@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rattles of Shiloh — Categorized Tracker</title>
+  <title>Rattles of Shiloh — Tracker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -28,7 +28,6 @@
     <section id="tab-checkin" class="panel">
       <form id="checkin-form" class="card">
         <h2>Weekly Check-In</h2>
-
         <div class="row-2">
           <label>Member Name
             <select id="member-select" required></select>
@@ -43,7 +42,6 @@
             </select>
           </label>
         </div>
-
         <div class="block">
           <h3>General Church Prayers (Tue – Fri)</h3>
           <div class="day-pills" id="prayer-days">
@@ -56,7 +54,6 @@
             <input type="text" id="prayer-note" placeholder="e.g., Intercession, fasting..." />
           </label>
         </div>
-
         <div class="block">
           <h3>Practice Attendance &amp; Punctuality (Mon, Wed, Sat)</h3>
           <div class="prac-list">
@@ -92,7 +89,6 @@
             </div>
           </div>
         </div>
-
         <div class="block">
           <h3>Personal Bible Study</h3>
           <div class="row-2">
@@ -104,11 +100,9 @@
             </label>
           </div>
         </div>
-
         <button type="submit" class="btn-primary">Save Weekly Check-In</button>
         <p id="checkin-msg" class="msg"></p>
       </form>
-
       <div class="card">
         <h2>Saved Check-Ins (<span id="month-label"></span>)</h2>
         <div id="logs-list"></div>
@@ -140,14 +134,12 @@
         <button type="submit" class="btn-primary">Save Contribution</button>
         <p id="contrib-msg" class="msg"></p>
       </form>
-
       <div class="card">
-        <h2>Contribution Status by Category</h2>
-        <div class="cat-filters" id="contrib-filters"></div>
+        <h2>Contribution Status</h2>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Member</th><th>Category</th><th>Status</th><th>Amount</th><th>Ref</th></tr>
+              <tr><th>Member</th><th>Status</th><th>Amount</th><th>Ref</th></tr>
             </thead>
             <tbody id="contrib-tbody"></tbody>
           </table>
@@ -159,13 +151,11 @@
     <section id="tab-board" class="panel" hidden>
       <div class="card">
         <h2>Monthly Accountability Board</h2>
-        <div class="cat-filters" id="board-filters"></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Member</th>
-                <th>Category</th>
                 <th>Prayers (Tue–Fri)</th>
                 <th>Practice Attend.</th>
                 <th>Punctuality</th>
@@ -179,26 +169,21 @@
       </div>
     </section>
 
-    <!-- 4. MEMBERS & CATEGORIES -->
+    <!-- 4. MEMBERS -->
     <section id="tab-members" class="panel" hidden>
       <div class="card">
-        <h2>Edit Members, Categories &amp; Target</h2>
-        <div class="row-2" style="margin-bottom:1rem;">
+        <h2>Edit Members &amp; Target</h2>
+        <div style="margin-bottom:1rem;">
           <label>Monthly Target (KES)
             <input type="number" id="setting-target" min="0" step="50" />
           </label>
-          <label>Categories (Comma-Separated)
-            <input type="text" id="setting-groups" />
-          </label>
         </div>
         <div id="roster-grid" class="roster-grid"></div>
-        <button type="button" id="save-members-btn" class="btn-primary">Save Members &amp; Categories</button>
+        <button type="button" id="save-members-btn" class="btn-primary">Save Members &amp; Target</button>
         <p id="members-msg" class="msg"></p>
       </div>
     </section>
   </div>
-
-  <script src="https://jsdelivr.net"></script>
   <script src="app.js"></script>
 </body>
 </html>
