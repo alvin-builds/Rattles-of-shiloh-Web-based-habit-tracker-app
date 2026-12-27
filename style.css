@@ -423,3 +423,22 @@ th {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ============ INSTALL BUTTON ============ */
+.btn-gold {
+  background: var(--gold);
+  color: #06121a;
+  border: none;
+  border-radius: 8px;
+  padding: 0.48rem 0.8rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--glow-magenta);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(255, 0, 170, 0.55);
+}
